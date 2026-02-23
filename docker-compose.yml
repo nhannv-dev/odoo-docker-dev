@@ -1,0 +1,364 @@
+version: '3.8'
+
+services:
+  # ============================================================================
+  # PostgreSQL Databases - One per Odoo version
+  # ============================================================================
+  
+  postgres15:
+    image: postgres:15-alpine
+    container_name: odoo-postgres15
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres15-data:/var/lib/postgresql/data
+    ports:
+      - "5415:5432"
+    networks:
+      - odoo-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres16:
+    image: postgres:15-alpine
+    container_name: odoo-postgres16
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres16-data:/var/lib/postgresql/data
+    ports:
+      - "5416:5432"
+    networks:
+      - odoo-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres17:
+    image: postgres:16-alpine
+    container_name: odoo-postgres17
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres17-data:/var/lib/postgresql/data
+    ports:
+      - "5417:5432"
+    networks:
+      - odoo-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres18:
+    image: postgres:16-alpine
+    container_name: odoo-postgres18
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres18-data:/var/lib/postgresql/data
+    ports:
+      - "5418:5432"
+    networks:
+      - odoo-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres19:
+    image: postgres:16-alpine
+    container_name: odoo-postgres19
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres19-data:/var/lib/postgresql/data
+    ports:
+      - "5419:5432"
+    networks:
+      - odoo-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================================================
+  # Odoo 15
+  # ============================================================================
+  
+  odoo15:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: odoo15
+    depends_on:
+      postgres15:
+        condition: service_healthy
+    environment:
+      - HOST=postgres15
+      - PORT=5432
+      - USER=odoo
+      - PASSWORD=odoo
+    volumes:
+      # Mount source code from host
+      - ./versions/15/community:/mnt/community:rw
+      - ./versions/15/enterprise:/mnt/enterprise:rw
+      - ./versions/15/custom:/mnt/custom:rw
+      # Mount config
+      - ./configs/odoo15.conf:/etc/odoo/odoo.conf:ro
+      # Persistent data
+      - odoo15-data:/var/lib/odoo
+      - odoo15-logs:/var/log/odoo
+    ports:
+      - "8015:8069"  # Web interface
+      - "8115:8072"  # Longpolling
+      - "5015:5678"  # debugpy
+    networks:
+      - odoo-network
+    restart: unless-stopped
+    command: >
+      python3 -m debugpy 
+      --listen 0.0.0.0:5678 
+      --wait-for-client
+      /mnt/community/odoo-bin 
+      -c /etc/odoo/odoo.conf
+    stdin_open: true
+    tty: true
+
+  # ============================================================================
+  # Odoo 16
+  # ============================================================================
+  
+  odoo16:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: odoo16
+    depends_on:
+      postgres16:
+        condition: service_healthy
+    environment:
+      - HOST=postgres16
+      - PORT=5432
+      - USER=odoo
+      - PASSWORD=odoo
+    volumes:
+      - ./versions/16/community:/mnt/community:rw
+      - ./versions/16/enterprise:/mnt/enterprise:rw
+      - ./versions/16/custom:/mnt/custom:rw
+      - ./configs/odoo16.conf:/etc/odoo/odoo.conf:ro
+      - odoo16-data:/var/lib/odoo
+      - odoo16-logs:/var/log/odoo
+    ports:
+      - "8016:8069"
+      - "8116:8072"
+      - "5016:5678"
+    networks:
+      - odoo-network
+    restart: unless-stopped
+    command: >
+      python3 -m debugpy 
+      --listen 0.0.0.0:5678 
+      --wait-for-client
+      /mnt/community/odoo-bin 
+      -c /etc/odoo/odoo.conf
+    stdin_open: true
+    tty: true
+
+  # ============================================================================
+  # Odoo 17
+  # ============================================================================
+  
+  odoo17:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: odoo17
+    depends_on:
+      postgres17:
+        condition: service_healthy
+    environment:
+      - HOST=postgres17
+      - PORT=5432
+      - USER=odoo
+      - PASSWORD=odoo
+    volumes:
+      - ./versions/17/community:/mnt/community:rw
+      - ./versions/17/enterprise:/mnt/enterprise:rw
+      - ./versions/17/custom:/mnt/custom:rw
+      - ./configs/odoo17.conf:/etc/odoo/odoo.conf:ro
+      - odoo17-data:/var/lib/odoo
+      - odoo17-logs:/var/log/odoo
+    ports:
+      - "8017:8069"
+      - "8117:8072"
+      - "5017:5678"
+    networks:
+      - odoo-network
+    restart: unless-stopped
+    command: >
+      python3 -m debugpy 
+      --listen 0.0.0.0:5678 
+      --wait-for-client
+      /mnt/community/odoo-bin 
+      -c /etc/odoo/odoo.conf
+    stdin_open: true
+    tty: true
+
+  # ============================================================================
+  # Odoo 18
+  # ============================================================================
+  
+  odoo18:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: odoo18
+    depends_on:
+      postgres18:
+        condition: service_healthy
+    environment:
+      - HOST=postgres18
+      - PORT=5432
+      - USER=odoo
+      - PASSWORD=odoo
+    volumes:
+      - ./versions/18/community:/mnt/community:rw
+      - ./versions/18/enterprise:/mnt/enterprise:rw
+      - ./versions/18/custom:/mnt/custom:rw
+      - ./configs/odoo18.conf:/etc/odoo/odoo.conf:ro
+      - odoo18-data:/var/lib/odoo
+      - odoo18-logs:/var/log/odoo
+    ports:
+      - "8018:8069"
+      - "8118:8072"
+      - "5018:5678"
+    networks:
+      - odoo-network
+    restart: unless-stopped
+    command: >
+      python3 -m debugpy 
+      --listen 0.0.0.0:5678 
+      --wait-for-client
+      /mnt/community/odoo-bin 
+      -c /etc/odoo/odoo.conf
+    stdin_open: true
+    tty: true
+
+  # ============================================================================
+  # Odoo 19
+  # ============================================================================
+  
+  odoo19:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: odoo19
+    depends_on:
+      postgres19:
+        condition: service_healthy
+    environment:
+      - HOST=postgres19
+      - PORT=5432
+      - USER=odoo
+      - PASSWORD=odoo
+    volumes:
+      - ./versions/19/community:/mnt/community:rw
+      - ./versions/19/enterprise:/mnt/enterprise:rw
+      - ./versions/19/custom:/mnt/custom:rw
+      - ./configs/odoo19.conf:/etc/odoo/odoo.conf:ro
+      - odoo19-data:/var/lib/odoo
+      - odoo19-logs:/var/log/odoo
+    ports:
+      - "8019:8069"
+      - "8119:8072"
+      - "5019:5678"
+    networks:
+      - odoo-network
+    restart: unless-stopped
+    command: >
+      python3 -m debugpy 
+      --listen 0.0.0.0:5678 
+      --wait-for-client
+      /mnt/community/odoo-bin 
+      -c /etc/odoo/odoo.conf
+    stdin_open: true
+    tty: true
+
+# ============================================================================
+# Networks
+# ============================================================================
+
+networks:
+  odoo-network:
+    driver: bridge
+    name: odoo-dev-network
+
+# ============================================================================
+# Volumes - Persistent data storage
+# ============================================================================
+
+volumes:
+  # PostgreSQL data
+  postgres15-data:
+    name: odoo-postgres15-data
+  postgres16-data:
+    name: odoo-postgres16-data
+  postgres17-data:
+    name: odoo-postgres17-data
+  postgres18-data:
+    name: odoo-postgres18-data
+  postgres19-data:
+    name: odoo-postgres19-data
+  
+  # Odoo filestore & sessions
+  odoo15-data:
+    name: odoo15-data
+  odoo16-data:
+    name: odoo16-data
+  odoo17-data:
+    name: odoo17-data
+  odoo18-data:
+    name: odoo18-data
+  odoo19-data:
+    name: odoo19-data
+  
+  # Logs
+  odoo15-logs:
+    name: odoo15-logs
+  odoo16-logs:
+    name: odoo16-logs
+  odoo17-logs:
+    name: odoo17-logs
+  odoo18-logs:
+    name: odoo18-logs
+  odoo19-logs:
+    name: odoo19-logs

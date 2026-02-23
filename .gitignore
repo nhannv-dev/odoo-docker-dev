@@ -1,0 +1,84 @@
+# ==============================================================================
+# Odoo Docker Development Environment - .gitignore
+# ==============================================================================
+
+# Environment variables
+.env
+
+# Odoo source code (should be cloned separately)
+versions/*/community/
+versions/*/enterprise/
+
+# Custom addons (you may want to track these separately)
+# Uncomment if you want to ignore custom addons:
+# versions/*/custom/
+
+# Backups
+backups/
+*.sql
+*.sql.gz
+*.dump
+*.zip
+
+# Logs
+*.log
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Odoo specific
+*.pyc
+*.pyo
+.*.swp
+filestore/
+sessions/
+
+# Docker
+.docker/
+
+# Temporary files
+*.tmp
+*.temp
+tmp/
+temp/
+
+# OS
+Thumbs.db
+.Spotlight-V100
+.Trashes

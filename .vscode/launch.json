@@ -1,0 +1,146 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Attach to Odoo 15",
+            "type": "debugpy",
+            "request": "attach",
+            "connect": {
+                "host": "localhost",
+                "port": 5015
+            },
+            "pathMappings": [
+                {
+                    "localRoot": "${workspaceFolder}/versions/15/community",
+                    "remoteRoot": "/mnt/community"
+                },
+                {
+                    "localRoot": "${workspaceFolder}/versions/15/enterprise",
+                    "remoteRoot": "/mnt/enterprise"
+                },
+                {
+                    "localRoot": "${workspaceFolder}/versions/15/custom",
+                    "remoteRoot": "/mnt/custom"
+                }
+            ],
+            "justMyCode": false,
+            "django": true,
+            "subProcess": true,
+            "redirectOutput": true,
+            "showReturnValue": true
+        },
+        {
+            "name": "Attach to Odoo 16",
+            "type": "debugpy",
+            "request": "attach",
+            "connect": {
+                "host": "localhost",
+                "port": 5016
+            },
+            "pathMappings": [
+                {
+                    "localRoot": "${workspaceFolder}/versions/16/community",
+                    "remoteRoot": "/mnt/community"
+                },
+                {
+                    "localRoot": "${workspaceFolder}/versions/16/enterprise",
+                    "remoteRoot": "/mnt/enterprise"
+                },
+                {
+                    "localRoot": "${workspaceFolder}/versions/16/custom",
+                    "remoteRoot": "/mnt/custom"
+                }
+            ],
+            "justMyCode": false,
+            "django": true,
+            "subProcess": true,
+            "redirectOutput": true,
+            "showReturnValue": true
+        },
+        {
+            "name": "Attach to Odoo 17",
+            "type": "debugpy",
+            "request": "attach",
+            "connect": {
+                "host": "localhost",
+                "port": 5017
+            },
+            "pathMappings": [
+                {
+                    "localRoot": "${workspaceFolder}/versions/17/community",
+                    "remoteRoot": "/mnt/community"
+                },
+                {
+                    "localRoot": "${workspaceFolder}/versions/17/enterprise",
+                    "remoteRoot": "/mnt/enterprise"
+                },
+                {
+                    "localRoot": "${workspaceFolder}/versions/17/custom",
+                    "remoteRoot": "/mnt/custom"
+                }
+            ],
+            "justMyCode": false,
+            "django": true,
+            "subProcess": true,
+            "redirectOutput": true,
+            "showReturnValue": true
+        },
+        {
+            "name": "Attach to Odoo 18",
+            "type": "debugpy",
+            "request": "attach",
+            "connect": {
+                "host": "localhost",
+                "port": 5018
+            },
+            "pathMappings": [
+                {
+                    "localRoot": "${workspaceFolder}/versions/18/community",
+                    "remoteRoot": "/mnt/community"
+                },
+                {
+                    "localRoot": "${workspaceFolder}/versions/18/enterprise",
+                    "remoteRoot": "/mnt/enterprise"
+                },
+                {
+                    "localRoot": "${workspaceFolder}/versions/18/custom",
+                    "remoteRoot": "/mnt/custom"
+                }
+            ],
+            "justMyCode": false,
+            "django": true,
+            "subProcess": true,
+            "redirectOutput": true,
+            "showReturnValue": true
+        },
+        {
+            "name": "Attach to Odoo 19",
+            "type": "debugpy",
+            "request": "attach",
+            "connect": {
+                "host": "localhost",
+                "port": 5019
+            },
+            "pathMappings": [
+                {
+                    "localRoot": "${workspaceFolder}/versions/19/community",
+                    "remoteRoot": "/mnt/community"
+                },
+                {
+                    "localRoot": "${workspaceFolder}/versions/19/enterprise",
+                    "remoteRoot": "/mnt/enterprise"
+                },
+                {
+                    "localRoot": "${workspaceFolder}/versions/19/custom",
+                    "remoteRoot": "/mnt/custom"
+                }
+            ],
+            "justMyCode": false,
+            "django": true,
+            "subProcess": true,
+            "redirectOutput": true,
+            "showReturnValue": true
+        }
+    ],
+    "compounds": []
+}
