@@ -256,27 +256,27 @@ docker-compose exec postgres17 psql -U odoo -c "\l"
 ## 🎯 Advantages of this architecture
 
 ### 1. Full Control
-- Mount toàn bộ source code → sửa bất kỳ file nào
-- Không phụ thuộc vào image có sẵn
-- Tự do customize Python dependencies
+- Mount the entire source code → edit any file
+- Not dependent on the image
+- Customize Python dependencies
 
 ### 2. Multi-Version Support
-- Chạy đồng thời nhiều version
+- Run multiple versions at the same time
 - Test compatibility
-- So sánh behavior giữa các version
+- Compare behavior between versions
 
 ### 3. Professional Debugging
-- debugpy cho remote debugging
-- Breakpoint ở mọi nơi (core, addons, custom)
-- VSCode integration hoàn hảo
+- debugpy for remote debugging
+- Breakpoint anywhere (core, addons, custom)
+- VSCode integration
 
 ### 4. Development Speed
-- Hot reload với dev_mode=all
-- Không cần rebuild image khi sửa code
+- Hot reload with dev_mode=all
+- No need to rebuild image when modifying code
 - Fast iteration cycle
 
 ### 5. Migration Testing
-- Dễ dàng test upgrade path
+- Easily test upgrade path
 - Compare database structure
 - Validate data migration
 
@@ -291,7 +291,7 @@ docker-compose exec postgres17 psql -U odoo -c "\l"
 
 - Admin password mặc định: `admin`
 - PostgreSQL password: `odoo`
-- Tất cả ports exposed ra localhost
+- All ports exposed to localhost
 - dev_mode=all enabled
 - Debug ports open
 
